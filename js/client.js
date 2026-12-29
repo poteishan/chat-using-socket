@@ -30,7 +30,7 @@ function formatTime() {
 
 function playNotification() {
     audio.currentTime = 0;
-    audio.play().catch(() => {});
+    audio.play().catch(() => { });
 }
 
 function appendMsg(message, position, color = null) {
@@ -146,19 +146,19 @@ inputImg.addEventListener("change", () => {
     if (!file) return;
 
     if (!socket.connected) {
-        appendMsg("Not connected. Cannot send image.", "center");
+        alert("Not connected. Cannot send image.", "center");
         inputImg.value = "";
         return;
     }
 
     if (!["image/jpeg", "image/png"].includes(file.type)) {
-        appendMsg("Please select a JPG or PNG image.", "center");
+        alert("Please select a JPG or PNG image.", "center");
         inputImg.value = "";
         return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-        appendMsg("Please select an image smaller than 5 MB.", "center");
+        alert("Please select an image smaller than 5 MB.", "center");
         inputImg.value = "";
         return;
     }
